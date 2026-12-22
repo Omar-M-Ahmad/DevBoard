@@ -38,7 +38,7 @@ export function PriorityBadge({ priority }: { priority: TaskPriority }) {
         {[1, 2, 3, 4].map((index) => (
           <span
             key={index}
-            className={`w-[3px] rounded-full ${
+            className={`w-0.75 rounded-full ${
               index <= level ? style.bars : "bg-white/10"
             }`}
             style={{ height: `${index * 2 + 3}px` }}

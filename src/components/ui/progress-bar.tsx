@@ -17,7 +17,7 @@ export function ProgressBar({
 
   return (
     <div
-      className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]"
+      className="h-1.5 w-full overflow-hidden rounded-full bg-white/6"
       role="progressbar"
       aria-valuenow={clamped}
       aria-valuemin={0}

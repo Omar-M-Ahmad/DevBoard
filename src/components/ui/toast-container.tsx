@@ -29,7 +29,7 @@ export function ToastContainer() {
     <div
       aria-live="polite"
       aria-atomic="false"
-      className="fixed right-4 bottom-4 z-[60] flex w-full max-w-xs flex-col gap-2 sm:right-6 sm:bottom-6"
+      className="fixed right-4 bottom-4 z-60 flex w-full max-w-xs flex-col gap-2 sm:right-6 sm:bottom-6"
     >
       {toasts.map((toast) => {
         const style = TONE_STYLES[toast.tone];

@@ -88,7 +88,7 @@ export function TasksView() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#111114] p-3 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[#111114] p-3 md:flex-row md:items-center md:justify-between">
         <div className="relative w-full md:max-w-xs">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
@@ -100,7 +100,7 @@ export function TasksView() {
             onChange={(event) => setLocalSearch(event.target.value)}
             placeholder="Search tasks, assignees, projects..."
             aria-label="Filter tasks"
-            className="h-9 w-full rounded-lg border border-white/[0.08] bg-[#0c0c0f] pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
+            className="h-9 w-full rounded-lg border border-white/8 bg-[#0c0c0f] pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
           />
           {localSearch ? (
             <button
@@ -124,7 +124,7 @@ export function TasksView() {
             onChange={(event) =>
               setStatusFilter(event.target.value as "All" | TaskStatus)
             }
-            className="h-9 rounded-lg border border-white/[0.08] bg-[#0c0c0f] px-3 text-xs text-zinc-200 focus:border-indigo-500/60 focus:outline-none"
+            className="h-9 rounded-lg border border-white/8 bg-[#0c0c0f] px-3 text-xs text-zinc-200 focus:border-indigo-500/60 focus:outline-none"
           >
             <option value="All">All statuses</option>
             {STATUS_OPTIONS.map((status) => (
@@ -143,7 +143,7 @@ export function TasksView() {
             onChange={(event) =>
               setPriorityFilter(event.target.value as "All" | TaskPriority)
             }
-            className="h-9 rounded-lg border border-white/[0.08] bg-[#0c0c0f] px-3 text-xs text-zinc-200 focus:border-indigo-500/60 focus:outline-none"
+            className="h-9 rounded-lg border border-white/8 bg-[#0c0c0f] px-3 text-xs text-zinc-200 focus:border-indigo-500/60 focus:outline-none"
           >
             <option value="All">All priorities</option>
             {PRIORITY_OPTIONS.map((priority) => (
@@ -159,7 +159,7 @@ export function TasksView() {
             <button
               type="button"
               onClick={clearFilters}
-              className="h-9 rounded-lg border border-white/[0.08] px-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.05] hover:text-zinc-200"
+              className="h-9 rounded-lg border border-white/8 px-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-200"
             >
               Reset
             </button>
@@ -169,12 +169,12 @@ export function TasksView() {
 
       {/* Table / Responsive Cards */}
       {filteredTasks.length > 0 ? (
-        <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#111114]">
+        <div className="overflow-hidden rounded-xl border border-white/8 bg-[#111114]">
           {/* Desktop Table */}
           <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-white/[0.02] text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
+                <tr className="border-b border-white/6 bg-white/2 text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
                   <th scope="col" className="px-4 py-3">
                     Task
                   </th>
@@ -198,13 +198,13 @@ export function TasksView() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-white/6">
                 {filteredTasks.map((task) => {
                   const isDone = task.status === "Done";
                   return (
                     <tr
                       key={task.id}
-                      className="group transition-colors hover:bg-white/[0.025]"
+                      className="group transition-colors hover:bg-white/2.5"
                     >
                       <td className="max-w-xs px-4 py-3.5">
                         <p
@@ -221,7 +221,7 @@ export function TasksView() {
                         ) : null}
                       </td>
                       <td className="px-4 py-3.5">
-                        <span className="inline-flex rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-0.5 text-xs text-zinc-300 whitespace-nowrap">
+                        <span className="inline-flex rounded-md border border-white/6 bg-white/3 px-2 py-0.5 text-xs text-zinc-300 whitespace-nowrap">
                           {projectMap.get(task.projectId) ?? "Unassigned"}
                         </span>
                       </td>
@@ -274,7 +274,7 @@ export function TasksView() {
           </div>
 
           {/* Mobile Card List */}
-          <div className="divide-y divide-white/[0.06] md:hidden">
+          <div className="divide-y divide-white/6 md:hidden">
             {filteredTasks.map((task) => {
               const isDone = task.status === "Done";
               return (
@@ -346,7 +346,7 @@ export function TasksView() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="h-8 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
+                className="h-8 rounded-lg border border-white/10 bg-white/3 px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
               >
                 Clear filters
               </button>

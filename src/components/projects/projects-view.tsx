@@ -80,7 +80,7 @@ export function ProjectsView() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#111114] p-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-white/8 bg-[#111114] p-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-sm">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
@@ -92,7 +92,7 @@ export function ProjectsView() {
             onChange={(event) => setLocalSearch(event.target.value)}
             placeholder="Filter by name, description, or tag..."
             aria-label="Filter projects"
-            className="h-9 w-full rounded-lg border border-white/[0.08] bg-[#0c0c0f] pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
+            className="h-9 w-full rounded-lg border border-white/8 bg-[#0c0c0f] pr-8 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-indigo-500/60 focus:outline-none"
           />
           {localSearch ? (
             <button
@@ -127,7 +127,7 @@ export function ProjectsView() {
                 className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
                   active
                     ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-200"
-                    : "border-white/[0.06] bg-white/[0.02] text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200"
+                    : "border-white/6 bg-white/2 text-zinc-400 hover:bg-white/5 hover:text-zinc-200"
                 }`}
               >
                 {status}
@@ -166,7 +166,7 @@ export function ProjectsView() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="h-8 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
+                className="h-8 rounded-lg border border-white/10 bg-white/3 px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
               >
                 Clear filters
               </button>

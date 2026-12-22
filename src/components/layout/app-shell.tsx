@@ -21,7 +21,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         />
         <div className="flex min-w-0 flex-1 flex-col">
           <Topbar onOpenMobile={() => setMobileMenuOpen(true)} />
-          <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          <main className="mx-auto w-full max-w-350 flex-1 px-4 py-6 sm:px-6 lg:px-8">
             {children}
           </main>
         </div>

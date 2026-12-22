@@ -17,7 +17,7 @@ export function VelocityChart() {
   return (
     <section
       aria-labelledby="velocity-chart-title"
-      className="flex flex-col rounded-xl border border-white/[0.08] bg-[#111114] p-5"
+      className="flex flex-col rounded-xl border border-white/8 bg-[#111114] p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -63,7 +63,7 @@ export function VelocityChart() {
       </div>
 
       {/* CSS Bar Chart */}
-      <div className="mt-3 grid h-44 grid-cols-7 items-end gap-2 border-b border-white/[0.06] pb-3 sm:gap-4">
+      <div className="mt-3 grid h-44 grid-cols-7 items-end gap-2 border-b border-white/6 pb-3 sm:gap-4">
         {WEEKLY_VELOCITY.map((item) => {
           const completedHeight = Math.max(8, Math.round((item.completed / maxVal) * 100));
           const createdHeight = Math.max(8, Math.round((item.created / maxVal) * 100));
@@ -78,9 +78,9 @@ export function VelocityChart() {
               onFocus={() => setHoveredDay(item.day)}
               onBlur={() => setHoveredDay(null)}
               aria-label={`${item.day}: ${item.completed} completed, ${item.created} created`}
-              className="group flex h-full flex-col items-center justify-end gap-2 rounded-lg px-1 pt-2 transition-colors hover:bg-white/[0.03] focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500"
+              className="group flex h-full flex-col items-center justify-end gap-2 rounded-lg px-1 pt-2 transition-colors hover:bg-white/3 focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500"
             >
-              <div className="flex h-full w-full max-w-[44px] items-end justify-center gap-1 sm:gap-1.5">
+              <div className="flex h-full w-full max-w-11 items-end justify-center gap-1 sm:gap-1.5">
                 <span
                   className={`w-full rounded-t-sm transition-all duration-300 ${
                     isHovered ? "bg-indigo-400" : "bg-indigo-500/85"
@@ -89,7 +89,7 @@ export function VelocityChart() {
                 />
                 <span
                   className={`w-full rounded-t-sm transition-all duration-300 ${
-                    isHovered ? "bg-white/30" : "bg-white/[0.12]"
+                    isHovered ? "bg-white/30" : "bg-white/12"
                   }`}
                   style={{ height: `${createdHeight}%` }}
                 />

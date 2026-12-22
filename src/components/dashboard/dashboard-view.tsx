@@ -131,7 +131,7 @@ export function DashboardView() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/projects"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/3 px-3.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.07]"
           >
             <FolderKanban className="h-3.5 w-3.5 text-zinc-400" />
             View Projects
@@ -156,7 +156,7 @@ export function DashboardView() {
           return (
             <div
               key={card.label}
-              className="group rounded-xl border border-white/[0.08] bg-[#111114] p-5 transition-colors hover:border-white/[0.14] hover:bg-[#141418]"
+              className="group rounded-xl border border-white/8 bg-[#111114] p-5 transition-colors hover:border-white/[0.14] hover:bg-[#141418]"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-zinc-400">{card.label}</span>
@@ -183,7 +183,7 @@ export function DashboardView() {
           {/* Recent Projects */}
           <section
             aria-labelledby="recent-projects-title"
-            className="rounded-xl border border-white/[0.08] bg-[#111114] p-5"
+            className="rounded-xl border border-white/8 bg-[#111114] p-5"
           >
             <div className="mb-4 flex items-center justify-between gap-2">
               <div>
@@ -211,7 +211,7 @@ export function DashboardView() {
                 <Link
                   key={project.id}
                   href="/projects"
-                  className="group flex flex-col justify-between rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 transition-colors hover:border-white/[0.12] hover:bg-white/[0.04]"
+                  className="group flex flex-col justify-between rounded-xl border border-white/6 bg-white/2 p-4 transition-colors hover:border-white/12 hover:bg-white/4"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -253,7 +253,7 @@ export function DashboardView() {
         {/* Right Column: Activity Timeline */}
         <section
           aria-labelledby="recent-activity-title"
-          className="flex flex-col rounded-xl border border-white/[0.08] bg-[#111114] p-5"
+          className="flex flex-col rounded-xl border border-white/8 bg-[#111114] p-5"
         >
           <div className="mb-4 flex items-center justify-between">
             <div>
@@ -270,14 +270,14 @@ export function DashboardView() {
             <Activity className="h-4 w-4 text-zinc-500" aria-hidden="true" />
           </div>
 
-          <ol className="relative flex-1 space-y-4 border-l border-white/[0.08] pl-5">
+          <ol className="relative flex-1 space-y-4 border-l border-white/8 pl-5">
             {activity.slice(0, 7).map((item) => {
               const iconStyle = ACTIVITY_ICON_STYLES[item.type];
               return (
                 <li key={item.id} className="relative">
                   <span
                     aria-hidden="true"
-                    className={`absolute top-0.5 -left-[33px] flex h-6 w-6 items-center justify-center rounded-full border border-[#111114] ${iconStyle.bg} ${iconStyle.color}`}
+                    className={`absolute top-0.5 -left-8.25 flex h-6 w-6 items-center justify-center rounded-full border border-[#111114] ${iconStyle.bg} ${iconStyle.color}`}
                   >
                     <ActivityIcon type={item.type} />
                   </span>
@@ -301,7 +301,7 @@ export function DashboardView() {
       {/* Task Overview Section */}
       <section
         aria-labelledby="task-overview-title"
-        className="rounded-xl border border-white/[0.08] bg-[#111114] p-5"
+        className="rounded-xl border border-white/8 bg-[#111114] p-5"
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -326,7 +326,7 @@ export function DashboardView() {
 
         {/* Status Bar Breakdown */}
         <div className="mb-5 space-y-2.5">
-          <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/[0.05]">
+          <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/5">
             {statusBreakdown.map((item) => {
               const pct = tasks.length > 0 ? (item.count / tasks.length) * 100 : 0;
               if (pct === 0) return null;
@@ -352,13 +352,13 @@ export function DashboardView() {
         </div>
 
         {/* Compact Task Rows */}
-        <div className="divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.06]">
+        <div className="divide-y divide-white/6 overflow-hidden rounded-xl border border-white/6">
           {overviewTasks.map((task) => {
             const isDone = task.status === "Done";
             return (
               <div
                 key={task.id}
-                className="flex flex-col justify-between gap-3 bg-white/[0.01] px-4 py-3 transition-colors hover:bg-white/[0.03] sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 bg-white/1 px-4 py-3 transition-colors hover:bg-white/3 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 items-start gap-3 sm:items-center">
                   <button

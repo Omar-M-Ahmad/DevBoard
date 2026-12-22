@@ -50,7 +50,7 @@ export function Sidebar({
       <div className="flex h-full flex-col bg-[#0c0c0f] text-zinc-200">
         {/* Brand Header */}
         <div
-          className={`flex h-14 items-center border-b border-white/[0.06] px-3 ${
+          className={`flex h-14 items-center border-b border-white/6 px-3 ${
             showLabels ? "justify-between" : "justify-center"
           }`}
         >
@@ -76,7 +76,7 @@ export function Sidebar({
               type="button"
               onClick={onCloseMobile}
               aria-label="Close navigation menu"
-              className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100"
+              className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/6 hover:text-zinc-100"
             >
               <X className="h-4 w-4" />
             </button>
@@ -86,7 +86,7 @@ export function Sidebar({
               onClick={onToggleCollapse}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-zinc-200"
+              className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-white/6 hover:text-zinc-200"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -121,8 +121,8 @@ export function Sidebar({
                   showLabels ? "justify-between px-2.5 py-2" : "justify-center p-2.5"
                 } ${
                   active
-                    ? "bg-white/[0.08] text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
+                    ? "bg-white/8 text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                    : "text-zinc-400 hover:bg-white/4 hover:text-zinc-200"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -139,7 +139,7 @@ export function Sidebar({
                     className={`rounded-md px-1.5 py-0.5 text-[11px] font-mono ${
                       active
                         ? "bg-indigo-500/20 text-indigo-300"
-                        : "bg-white/[0.04] text-zinc-500"
+                        : "bg-white/4 text-zinc-500"
                     }`}
                   >
                     {badge}
@@ -151,19 +151,19 @@ export function Sidebar({
         </nav>
 
         {/* Bottom Workspace Footer */}
-        <div className="border-t border-white/[0.06] p-2.5">
+        <div className="border-t border-white/6 p-2.5">
           {!isMobile && collapsed ? (
             <button
               type="button"
               onClick={onToggleCollapse}
               aria-label="Expand sidebar"
               title="Expand sidebar"
-              className="flex w-full items-center justify-center rounded-lg p-2.5 text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-zinc-200"
+              className="flex w-full items-center justify-center rounded-lg p-2.5 text-zinc-500 transition-colors hover:bg-white/6 hover:text-zinc-200"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
           ) : (
-            <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+            <div className="rounded-xl border border-white/6 bg-white/2 p-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-zinc-200">
                   {DEVELOPER_PROFILE.workspace}
@@ -187,7 +187,7 @@ export function Sidebar({
     <>
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden shrink-0 border-r border-white/[0.06] transition-[width] duration-200 ease-out md:flex md:flex-col ${
+        className={`hidden shrink-0 border-r border-white/6 transition-[width] duration-200 ease-out md:flex md:flex-col ${
           collapsed ? "w-16" : "w-60"
         }`}
       >

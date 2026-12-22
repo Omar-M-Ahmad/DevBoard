@@ -209,11 +209,11 @@ export function CreateProjectModal({ open, onClose }: CreateProjectModalProps) {
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-white/[0.06] pt-4">
+        <div className="flex items-center justify-end gap-2.5 border-t border-white/6 pt-4">
           <button
             type="button"
             onClick={handleClose}
-            className="h-9 rounded-lg border border-white/10 bg-transparent px-4 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/[0.05] hover:text-zinc-100"
+            className="h-9 rounded-lg border border-white/10 bg-transparent px-4 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-zinc-100"
           >
             Cancel
           </button>

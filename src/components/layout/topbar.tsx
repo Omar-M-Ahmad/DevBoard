@@ -74,14 +74,14 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-white/[0.06] bg-[#09090b]/85 px-4 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-white/6 bg-[#09090b]/85 px-4 backdrop-blur-md sm:px-6">
       {/* Left: Mobile Trigger + Page Title */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobile}
           aria-label="Open navigation menu"
-          className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100 md:hidden"
+          className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-white/6 hover:text-zinc-100 md:hidden"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -110,7 +110,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
             onChange={(event) => setGlobalSearch(event.target.value)}
             placeholder="Search projects & tasks..."
             aria-label="Search projects and tasks"
-            className="h-8 w-full rounded-lg border border-white/[0.08] bg-[#111114] pr-12 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-indigo-500/60 focus:bg-[#141418] focus:outline-none"
+            className="h-8 w-full rounded-lg border border-white/8 bg-[#111114] pr-12 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-indigo-500/60 focus:bg-[#141418] focus:outline-none"
           />
           {globalSearch ? (
             <button
@@ -122,7 +122,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
               <X className="h-3 w-3" />
             </button>
           ) : (
-            <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">
+            <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-white/10 bg-white/4 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500">
               ⌘K
             </kbd>
           )}
@@ -138,7 +138,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
             }}
             aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
             aria-expanded={notifOpen}
-            className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.06] bg-white/[0.02] text-zinc-400 transition-colors hover:bg-white/[0.06] hover:text-zinc-100"
+            className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-white/6 bg-white/2 text-zinc-400 transition-colors hover:bg-white/6 hover:text-zinc-100"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 ? (
@@ -151,7 +151,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
 
           {notifOpen ? (
             <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border border-white/10 bg-[#121216] shadow-2xl shadow-black/60">
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+              <div className="flex items-center justify-between border-b border-white/6 px-4 py-3">
                 <span className="text-xs font-semibold text-zinc-100">
                   Notifications
                   {unreadCount > 0 ? (
@@ -171,13 +171,13 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
                   </button>
                 ) : null}
               </div>
-              <div className="divide-y divide-white/[0.05]">
+              <div className="divide-y divide-white/5">
                 {notifications.map((item) => (
                   <button
                     key={item.id}
                     type="button"
                     onClick={() => markNotificationRead(item.id)}
-                    className={`flex w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-white/[0.04] ${
+                    className={`flex w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-white/4 ${
                       item.read ? "opacity-65" : ""
                     }`}
                   >
@@ -216,7 +216,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
             }}
             aria-label="Open profile menu"
             aria-expanded={profileOpen}
-            className="flex h-8 items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-2 transition-colors hover:bg-white/[0.06]"
+            className="flex h-8 items-center gap-2 rounded-lg border border-white/6 bg-white/2 px-2 transition-colors hover:bg-white/6"
           >
             <span className="flex h-5 w-5 items-center justify-center rounded-md bg-indigo-500/20 font-mono text-[10px] font-semibold text-indigo-300">
               {DEVELOPER_PROFILE.initials}
@@ -228,7 +228,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
 
           {profileOpen ? (
             <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-white/10 bg-[#121216] p-1.5 shadow-2xl shadow-black/60">
-              <div className="border-b border-white/[0.06] px-2.5 py-2">
+              <div className="border-b border-white/6 px-2.5 py-2">
                 <p className="text-xs font-medium text-zinc-100">
                   {DEVELOPER_PROFILE.name}
                 </p>

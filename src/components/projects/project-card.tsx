@@ -25,7 +25,7 @@ export function ProjectCard({
           : "accent";
 
   return (
-    <article className="group flex h-full flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111114] p-5 transition-colors hover:border-white/[0.16] hover:bg-[#141418]">
+    <article className="group flex h-full flex-col justify-between rounded-xl border border-white/8 bg-[#111114] p-5 transition-colors hover:border-white/16 hover:bg-[#141418]">
       <div>
         <div className="flex items-start justify-between gap-3">
           <h2 className="text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-white">
@@ -43,7 +43,7 @@ export function ProjectCard({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md border border-white/[0.07] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-zinc-300"
+              className="rounded-md border border-white/[0.07] bg-white/3 px-2 py-0.5 font-mono text-[11px] text-zinc-300"
             >
               {tag}
             </span>
@@ -52,7 +52,7 @@ export function ProjectCard({
       </div>
 
       {/* Footer Metrics */}
-      <div className="mt-5 space-y-3 border-t border-white/[0.06] pt-4">
+      <div className="mt-5 space-y-3 border-t border-white/6 pt-4">
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs">
             <span className="text-zinc-400">Progress</span>
