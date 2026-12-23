@@ -84,6 +84,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     url: SITE_CONFIG.url,
     description: SITE_CONFIG.description,
     applicationCategory: "DeveloperApplication",
+    author: {
+      "@type": "Person",
+      name: "Omar Ahmad",
+      url: "https://oma-portfolio-chi.vercel.app/",
+    },
     operatingSystem: "Any",
     offers: {
       "@type": "Offer",
