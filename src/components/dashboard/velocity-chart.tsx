@@ -25,10 +25,10 @@ export function VelocityChart() {
             id="velocity-chart-title"
             className="text-sm font-semibold tracking-tight text-zinc-100"
           >
-            Weekly velocity
+            Sample weekly velocity
           </h2>
           <p className="mt-0.5 text-xs text-zinc-400">
-            Tasks completed vs. created over the last 7 days
+            Illustrative 7-day sample · not connected to live activity
           </p>
         </div>
         <div className="flex items-center gap-4 text-xs">
@@ -57,7 +57,7 @@ export function VelocityChart() {
           </span>
         ) : (
           <span className="text-zinc-500">
-            Hover any day to inspect daily throughput
+            Hover a day to inspect the sample values
           </span>
         )}
       </div>
