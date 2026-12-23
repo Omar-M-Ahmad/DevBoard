@@ -112,7 +112,12 @@ Before a commercial deployment, the schema must be introduced through reviewed m
 ├── public/
 │   └── images/                    # Portfolio screenshots
 ├── src/
-│   ├── app/                       # App Router pages, metadata, sitemap and robots
+│   ├── app/
+│   │   ├── page.tsx               # Product landing page (/)
+│   │   ├── workspace/page.tsx     # Interactive dashboard (/workspace)
+│   │   ├── projects/page.tsx      # Project management (/projects)
+│   │   ├── tasks/page.tsx         # Task management (/tasks)
+│   │   └── ...                    # Layout, metadata, sitemap and robots
 │   ├── components/
 │   │   ├── dashboard/             # Dashboard and sample velocity chart
 │   │   ├── layout/                # Sidebar, topbar and application shell
