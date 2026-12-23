@@ -70,7 +70,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
 
   const handleSearchSubmit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (pathname === "/" && globalSearch.trim()) {
+    if (pathname === "/workspace" && globalSearch.trim()) {
       router.push("/projects");
     }
   };
