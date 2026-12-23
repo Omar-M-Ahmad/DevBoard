@@ -108,7 +108,7 @@ export function DashboardView() {
     {
       label: "Productivity",
       value: `${productivity}%`,
-      sublabel: "Completion rate this cycle",
+      sublabel: "Completion rate in this workspace",
       icon: TrendingUp,
       accent: "text-amber-400",
       bg: "bg-amber-500/10 border-amber-500/20",
