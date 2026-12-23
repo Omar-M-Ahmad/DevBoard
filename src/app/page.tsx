@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   CheckCircle2,
-  CircleHelp,
   ClipboardCheck,
   FolderKanban,
   MessageSquareText,
@@ -12,7 +11,6 @@ import {
   Zap,
 } from "lucide-react";
 import type { Metadata } from "next";
-import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Project delivery, made clear",
