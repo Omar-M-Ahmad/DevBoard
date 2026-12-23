@@ -174,8 +174,16 @@ export function Sidebar({
                 </span>
               </div>
               <p className="mt-1 text-[11px] text-zinc-500">
-                Local state synced via browser storage
+                Sample data · saved in this browser
               </p>
+              <a
+                href="https://oma-portfolio-chi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex text-[10px] font-medium text-indigo-300 transition-colors hover:text-indigo-200"
+              >
+                Built by Omar Ahmad · OMA
+              </a>
             </div>
           )}
         </div>
