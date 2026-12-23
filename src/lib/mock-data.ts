@@ -269,8 +269,8 @@ export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: "notif-2",
-    title: "Milestone approaching",
-    description: "Usage Billing Engine is due in 18 days (86% complete).",
+    title: "Upcoming sample milestone",
+    description: "Usage Billing Engine has a sample due date of Jan 8, 2027 (86% complete).",
     time: "Dec 22, 2026",
     read: false,
   },
@@ -295,8 +295,7 @@ export const WEEKLY_VELOCITY: WeeklyMetric[] = [
 
 export const DEVELOPER_PROFILE = {
   name: "Omar Ahmad",
-  role: "Senior Frontend Engineer",
-  email: "omar@devboard.dev",
-  initials: "OH",
-  workspace: "Acme Engineering",
+  role: "Full Stack Developer",
+  initials: "OA",
+  workspace: "DevBoard Demo Workspace",
 };
