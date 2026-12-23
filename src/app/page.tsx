@@ -262,7 +262,7 @@ export default function LandingPage() {
 
       <footer className="border-t border-white/7">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-7 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© {new Date().getFullYear()} DevBoard. Built by <a className="text-zinc-300 hover:text-white" href="https://oma-portfolio-chi.vercel.app/" target="_blank" rel="noreferrer">Omar Ahmad · OMA</a>.</p>
+          <p>© 2026 DevBoard. Built by <a className="text-zinc-300 hover:text-white" href="https://oma-portfolio-chi.vercel.app/" target="_blank" rel="noreferrer">Omar Ahmad · OMA</a>.</p>
           <div className="flex items-center gap-4"><Link href="/workspace" className="hover:text-zinc-300">Demo workspace</Link><a href="https://oma-portfolio-chi.vercel.app/" target="_blank" rel="noreferrer" className="hover:text-zinc-300">Portfolio</a></div>
         </div>
       </footer>
