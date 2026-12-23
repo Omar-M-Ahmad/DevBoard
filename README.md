@@ -2,9 +2,9 @@
 
 # `>_` DevBoard
 
-**A fast, refined, local-first developer dashboard for tracking engineering projects, active tasks, priorities, and weekly velocity.**
+**A refined, local-first developer dashboard demo for tracking sample engineering projects, active tasks, priorities, and workflow metrics.**
 
-Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4** — inspired by **Linear** and **Vercel**.
+Built by **[Omar Ahmad (OMA)](https://oma-portfolio-chi.vercel.app/)** with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4** — with visual direction inspired by **Linear** and **Vercel**.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3-149eca?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
@@ -40,7 +40,7 @@ DevBoard strips away noise and focuses on **speed, clarity, and developer ergono
 | --- | --- |
 | **Scattered project & task tracking** | Unified workspace connecting **Dashboard**, **Projects**, and **Tasks** under a single collapsible shell with global `⌘K` / `Ctrl+K` search. |
 | **Slow setup & mandatory backends** | **Local-first persistence** powered by `localStorage` with instant read/write updates, cross-tab synchronization, and zero server dependencies. |
-| **React SSR hydration mismatches** | Uses React 19's **`useSyncExternalStore`** with immutable server snapshots and lazy client hydration — guaranteeing zero hydration warnings. |
+| **React SSR hydration mismatches** | Uses React 19's **`useSyncExternalStore`** with immutable server snapshots and lazy client hydration — using separate server and client snapshots to avoid hydration mismatches. |
 | **Cluttered, distracting interfaces** | Restrained Linear/Vercel-inspired palette (`#09090b` canvas, hairline borders, focused indigo/emerald/amber/rose accents) with crisp **Geist** typography. |
 | **Poor mobile & keyboard ergonomics** | Responsive drawer navigation, stacked mobile task cards, accessible ARIA modals, Escape-key handling, focus-visible rings, and toast feedback. |
 | **Weak discoverability & sharing** | Full App Router SEO setup: per-page title templates, OpenGraph & Twitter cards, dynamic `robots.txt`, `sitemap.xml`, web manifest, JSON-LD structured data, and a custom SVG `<Terminal />` favicon. |
@@ -50,7 +50,7 @@ DevBoard strips away noise and focuses on **speed, clarity, and developer ergono
 ## Product Preview
 
 ### 1. Dashboard — Overview & Weekly Velocity
-Real-time KPI cards (**Total Projects**, **Active Tasks**, **Completed Tasks**, **Productivity**), an interactive 7-day CSS velocity bar chart, recent projects progress, status distribution breakdown with quick-complete toggles, and a live activity timeline.
+KPI cards (**Total Projects**, **Active Tasks**, **Completed Tasks**, **Productivity**) that update when local data changes, an interactive chart with illustrative 7-day sample values, recent project progress, status distribution, and an activity timeline.
 
 ![DevBoard Dashboard View](./public/images/devboard-dashboard.jpg)
 
@@ -71,11 +71,18 @@ A spacious desktop table (automatically converting to stacked cards on mobile) w
 - **Collapsible Navigation Shell** — Desktop sidebar collapse toggle, responsive mobile drawer, live workspace badges showing project and open-task counts.
 - **Global Command Search (`⌘K` / `Ctrl+K`)** — Jump directly to filtering projects and tasks from the sticky top bar.
 - **Interactive Notifications** — Unread counter badge, individual read toggles, and "Mark all read" action persisted locally.
-- **Live Analytics & Activity Feed** — Creating a project, adding/completing a task, or deleting a task immediately updates KPI cards, status distribution bars, and the activity timeline.
+- **Local Analytics & Activity Feed** — Creating a project, adding/completing a task, or deleting a task immediately updates KPI cards, status distribution bars, and the activity timeline. The weekly velocity chart remains illustrative seed data.
 - **Sensible Empty States & Feedback** — Actionable empty states when filters return no results, plus subtle bottom-right toast notifications for every mutation.
 - **Zero-Bloat Charting** — Interactive weekly velocity chart built purely with semantic HTML & Tailwind CSS (no heavy charting library required).
 
 ---
+
+## Demo Data & Boundaries
+
+- The workspace is preloaded with **fictional sample projects, tasks, activity, notifications, and team members** so the interface is useful immediately.
+- Changes are saved in the current browser using `localStorage`; they are **not** sent to a server and do not sync across devices or separate browsers.
+- There is no authentication, shared team workspace, backend API, or live third-party integration. The app is a front-end portfolio demonstration, not a production project-management service.
+- The weekly velocity chart uses illustrative seed values. Other dashboard counts are derived from the current local sample projects and tasks.
 
 ## Architecture & Data Flow
 
@@ -170,7 +177,7 @@ src/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/devboard.git
+git clone https://github.com/Omar-M-Ahmad/DevBoard.git
 cd devboard
 
 # 2. Install dependencies
@@ -213,6 +220,6 @@ Deploy seamlessly to **Vercel** (zero configuration needed):
 
 ---
 
-## License
+## Attribution & Usage
 
-This project is open source and available for personal and portfolio use. Feel free to fork and customize it for your own workflow.
+DevBoard is a private-source portfolio demonstration created by **Omar Ahmad (OMA)**. The live preview is provided to demonstrate the interface and local interactions. The source repository is private; redistribution and reuse of the source code are not granted.
