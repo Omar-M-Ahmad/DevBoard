@@ -1,10 +1,10 @@
 export const SITE_CONFIG = {
   name: "DevBoard",
   shortName: "DevBoard",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://devboard.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://oma-devboard.vercel.app",
   title: "DevBoard — Modern Developer Dashboard",
   description:
-    "A fast, local-first developer dashboard for tracking engineering projects, active tasks, priorities, and weekly velocity — inspired by Linear and Vercel.",
+    "A local-first developer dashboard demo by Omar Ahmad (OMA) for managing sample engineering projects, tasks, priorities, and workflow metrics.",
   keywords: [
     "developer dashboard",
     "project management",
@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
     "local-first web app",
     "DevBoard",
   ],
-  author: "Omar Hassan",
+  author: "Omar Ahmad (OMA)",
   themeColor: "#09090b",
   backgroundColor: "#09090b",
   locale: "en_US",
