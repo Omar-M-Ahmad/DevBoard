@@ -7,6 +7,7 @@ import {
   Check,
   Menu,
   Search,
+  RotateCcw,
   Sparkles,
   User,
   X,
@@ -27,6 +28,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
     notifications,
     markNotificationRead,
     markAllNotificationsRead,
+    resetDemoData,
     globalSearch,
     setGlobalSearch,
   } = useDevBoard();
@@ -256,6 +258,27 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
                   <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
                   <span>Local demo workspace</span>
                 </div>
+              </div>
+              <div className="mt-1 border-t border-white/6 pt-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const confirmed = window.confirm(
+                      "Restore the original demo data? Your local projects, tasks, and notification changes will be replaced."
+                    );
+                    if (confirmed) {
+                      resetDemoData();
+                      setProfileOpen(false);
+                    }
+                  }}
+                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  <RotateCcw className="h-3.5 w-3.5 text-zinc-400" />
+                  Reset demo data
+                </button>
+                <p className="px-2.5 pb-1 text-[10px] leading-4 text-zinc-500">
+                  Resets this browser only. Nothing is changed on a server.
+                </p>
               </div>
             </div>
           ) : null}
