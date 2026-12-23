@@ -4,14 +4,14 @@ import { DashboardView } from "@/components/dashboard/dashboard-view";
 export const metadata: Metadata = {
   title: "Dashboard — Overview & Velocity",
   description:
-    "Monitor total projects, active and completed tasks, productivity score, weekly velocity, and real-time workspace activity.",
+    "Explore sample projects, local task progress, priorities, and illustrative weekly workflow metrics.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Dashboard — Overview & Velocity | DevBoard",
     description:
-      "Monitor total projects, active and completed tasks, productivity score, weekly velocity, and real-time workspace activity.",
+      "Explore sample projects, local task progress, priorities, and illustrative weekly workflow metrics.",
     url: "/",
   },
 };
