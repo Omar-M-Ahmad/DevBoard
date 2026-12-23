@@ -16,7 +16,7 @@ import { DEVELOPER_PROFILE } from "@/lib/mock-data";
 import { useDevBoard } from "@/components/providers/devboard-provider";
 
 const PAGE_TITLES: Record<string, string> = {
-  "/": "Dashboard",
+  "/workspace": "Dashboard",
   "/projects": "Projects",
   "/tasks": "Tasks",
 };
