@@ -68,7 +68,7 @@ A spacious desktop table (automatically converting to stacked cards on mobile) w
 
 ## Core Features
 
-- **Collapsible Navigation Shell** — Desktop sidebar collapse toggle, responsive mobile drawer, live workspace badges showing project and open-task counts.
+- **Collapsible Navigation Shell** — Desktop sidebar collapse toggle, responsive mobile drawer, workspace badges showing project and open-task counts.
 - **Global Command Search (`⌘K` / `Ctrl+K`)** — Jump directly to filtering projects and tasks from the sticky top bar.
 - **Interactive Notifications** — Unread counter badge, individual read toggles, and "Mark all read" action persisted locally.
 - **Local Analytics & Activity Feed** — Creating a project, adding/completing a task, or deleting a task immediately updates KPI cards, status distribution bars, and the activity timeline. The weekly velocity chart remains illustrative seed data.
