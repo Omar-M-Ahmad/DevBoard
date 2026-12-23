@@ -89,6 +89,17 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
           <span className="hidden text-zinc-500 sm:inline">DevBoard</span>
           <span className="hidden text-zinc-700 sm:inline">/</span>
           <span className="font-medium text-zinc-100">{pageTitle}</span>
+          <span className="hidden items-center gap-1 text-[11px] text-zinc-500 sm:inline-flex">
+            by
+            <a
+              href="https://oma-portfolio-chi.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-indigo-300 transition-colors hover:text-indigo-200"
+            >
+              OMA
+            </a>
+          </span>
         </div>
       </div>
 
