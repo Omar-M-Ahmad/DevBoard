@@ -170,7 +170,7 @@ export function Sidebar({
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Live
+                  Demo
                 </span>
               </div>
               <p className="mt-1 text-[11px] text-zinc-500">
