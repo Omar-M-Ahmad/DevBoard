@@ -57,16 +57,21 @@ CREATE TABLE projects (
   updated_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (workspace_id, id),
   FOREIGN KEY (workspace_id, client_id)
-    REFERENCES clients(workspace_id, id) ON DELETE SET NULL
+    REFERENCES clients(workspace_id, id) ON DELETE RESTRICT
 );
 
 CREATE TABLE project_members (
-  project_id uuid NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  workspace_id uuid NOT NULL,
+  project_id uuid NOT NULL,
+  user_id uuid NOT NULL,
   role text NOT NULL DEFAULT 'contributor'
     CHECK (role IN ('lead', 'contributor', 'viewer')),
   created_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (project_id, user_id)
+  PRIMARY KEY (project_id, user_id),
+  FOREIGN KEY (workspace_id, project_id)
+    REFERENCES projects(workspace_id, id) ON DELETE CASCADE,
+  FOREIGN KEY (workspace_id, user_id)
+    REFERENCES workspace_members(workspace_id, user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE milestones (
@@ -103,10 +108,11 @@ CREATE TABLE tasks (
   created_by uuid REFERENCES users(id) ON DELETE SET NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (workspace_id, id),
   FOREIGN KEY (workspace_id, project_id)
     REFERENCES projects(workspace_id, id) ON DELETE CASCADE,
   FOREIGN KEY (workspace_id, milestone_id)
-    REFERENCES milestones(workspace_id, id) ON DELETE SET NULL
+    REFERENCES milestones(workspace_id, id) ON DELETE RESTRICT
 );
 
 CREATE TABLE deliverables (
@@ -126,10 +132,11 @@ CREATE TABLE deliverables (
   reviewed_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (workspace_id, id),
   FOREIGN KEY (workspace_id, project_id)
     REFERENCES projects(workspace_id, id) ON DELETE CASCADE,
   FOREIGN KEY (workspace_id, milestone_id)
-    REFERENCES milestones(workspace_id, id) ON DELETE SET NULL
+    REFERENCES milestones(workspace_id, id) ON DELETE RESTRICT
 );
 
 CREATE TABLE comments (
@@ -144,11 +151,12 @@ CREATE TABLE comments (
     CHECK (visibility IN ('workspace', 'client_visible', 'internal')),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CHECK (task_id IS NOT NULL OR deliverable_id IS NOT NULL OR project_id IS NOT NULL),
   FOREIGN KEY (workspace_id, project_id)
     REFERENCES projects(workspace_id, id) ON DELETE CASCADE,
-  FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,
-  FOREIGN KEY (deliverable_id) REFERENCES deliverables(id) ON DELETE CASCADE
+  FOREIGN KEY (workspace_id, task_id)
+    REFERENCES tasks(workspace_id, id) ON DELETE CASCADE,
+  FOREIGN KEY (workspace_id, deliverable_id)
+    REFERENCES deliverables(workspace_id, id) ON DELETE CASCADE
 );
 
 CREATE TABLE notifications (
@@ -159,7 +167,9 @@ CREATE TABLE notifications (
   title text NOT NULL,
   body text NOT NULL DEFAULT '',
   read_at timestamptz,
-  created_at timestamptz NOT NULL DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (workspace_id, user_id)
+    REFERENCES workspace_members(workspace_id, user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE activity_logs (
