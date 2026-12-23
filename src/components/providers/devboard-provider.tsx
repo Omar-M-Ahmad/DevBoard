@@ -136,6 +136,7 @@ interface DevBoardContextValue {
   deleteTask: (taskId: string) => void;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
+  resetDemoData: () => void;
   dismissToast: (id: string) => void;
   pushToast: (message: string, tone?: ToastMessage["tone"]) => void;
 }
@@ -325,6 +326,18 @@ export function DevBoardProvider({ children }: { children: ReactNode }) {
     pushToast("All notifications marked as read", "info");
   }, [pushToast]);
 
+  const resetDemoData = useCallback(() => {
+    const initialSnapshot: DevBoardSnapshot = {
+      projects: INITIAL_PROJECTS.map((item) => ({ ...item, tags: [...item.tags] })),
+      tasks: INITIAL_TASKS.map((item) => ({ ...item })),
+      activity: INITIAL_ACTIVITY.map((item) => ({ ...item })),
+      notifications: INITIAL_NOTIFICATIONS.map((item) => ({ ...item })),
+    };
+    updateClientSnapshot(initialSnapshot);
+    setGlobalSearch("");
+    pushToast("Demo workspace restored to its default state", "success");
+  }, [pushToast]);
+
   const value = useMemo<DevBoardContextValue>(
     () => ({
       projects: snapshot.projects,
@@ -340,6 +353,7 @@ export function DevBoardProvider({ children }: { children: ReactNode }) {
       deleteTask,
       markNotificationRead,
       markAllNotificationsRead,
+      resetDemoData,
       dismissToast,
       pushToast,
     }),
@@ -356,6 +370,7 @@ export function DevBoardProvider({ children }: { children: ReactNode }) {
       deleteTask,
       markNotificationRead,
       markAllNotificationsRead,
+      resetDemoData,
       dismissToast,
       pushToast,
     ]
