@@ -233,7 +233,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
                   {DEVELOPER_PROFILE.name}
                 </p>
                 <p className="truncate text-[11px] text-zinc-500">
-                  {DEVELOPER_PROFILE.email}
+                  OMA · Portfolio Demo
                 </p>
               </div>
               <div className="pt-1.5">
@@ -243,7 +243,7 @@ export function Topbar({ onOpenMobile }: { onOpenMobile: () => void }) {
                 </div>
                 <div className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400">
                   <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-                  <span>Pro Workspace</span>
+                  <span>Local demo workspace</span>
                 </div>
               </div>
             </div>
