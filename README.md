@@ -197,6 +197,16 @@ When deploying to your own domain, set `NEXT_PUBLIC_SITE_URL` so canonical URLs,
 NEXT_PUBLIC_SITE_URL=https://your-devboard-domain.com
 ```
 
+## Continuous Integration
+
+GitHub Actions runs the following quality gates on pushes to `main` and pull requests:
+
+- ESLint
+- TypeScript type checking
+- Optimized production build
+
+The project does not currently include an automated unit or end-to-end test suite.
+
 ### Available Scripts
 
 ```bash
