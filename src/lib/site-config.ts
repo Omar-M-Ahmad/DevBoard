@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://oma-devboard.vercel.app",
   title: "DevBoard — Project Delivery Workspace",
   description:
-    "A project delivery workspace demo by Omar Ahmad (OMA) for organizing engineering projects, task priorities, progress, and delivery activity.",
+    "A project delivery workspace demo by Omar Ahmad (OMA) for organizing projects, task priorities, progress, and delivery activity.",
   keywords: [
     "developer dashboard",
     "project management",
