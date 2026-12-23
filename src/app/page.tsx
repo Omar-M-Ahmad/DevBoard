@@ -15,7 +15,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Project delivery, made clear",
   description:
-    "Keep projects, tasks, client updates, and delivery progress in one focused workspace. Explore the interactive DevBoard portfolio demo.",
+    "Organize project progress, task priorities, and delivery activity in one focused workspace. Explore the interactive DevBoard portfolio demo.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "DevBoard — Project delivery, made clear",
@@ -63,7 +63,7 @@ const features = [
 const steps = [
   ["01", "Set up the project", "Capture the goal, scope, owner, and delivery date."],
   ["02", "Move work forward", "Break delivery into tasks, priorities, and visible progress."],
-  ["03", "Keep everyone aligned", "Make project status and the next step easier to understand."],
+  ["03", "Share a clear update", "Use project progress and task status to explain what is done and what comes next."],
 ];
 
 export default function LandingPage() {
